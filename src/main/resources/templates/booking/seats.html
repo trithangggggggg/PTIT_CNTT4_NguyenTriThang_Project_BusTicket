@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Chọn ghế</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background-color: #f5f7fb;
+            font-family: Arial, sans-serif;
+            color: #1f2937;
+        }
+
+        .page-wrapper {
+            padding: 32px 0 60px;
+        }
+
+        .page-title {
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .page-subtitle {
+            color: #6b7280;
+            margin-bottom: 26px;
+        }
+
+        .trip-card,
+        .booking-card,
+        .bus-layout-card {
+            background-color: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+            border: none;
+        }
+
+        .trip-info-row {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #eef2f7;
+            padding: 12px 0;
+        }
+
+        .trip-info-row:last-child {
+            border-bottom: none;
+        }
+
+        .trip-label {
+            color: #6b7280;
+        }
+
+        .trip-value {
+            font-weight: 700;
+        }
+
+        .bus-shell {
+            background: linear-gradient(180deg, #f8fafc, #eef2f7);
+            border: 3px solid #cbd5e1;
+            border-radius: 36px 36px 22px 22px;
+            padding: 24px;
+            max-width: 520px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .driver-area {
+            height: 70px;
+            border-radius: 24px 24px 10px 10px;
+            background-color: #dbeafe;
+            border: 1px solid #bfdbfe;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 22px;
+            margin-bottom: 24px;
+        }
+
+        .driver-text {
+            font-weight: 700;
+            color: #1e40af;
+        }
+
+        .wheel {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: #1f2937;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .seat-map {
+            display: grid;
+            grid-template-columns: 1fr 1fr 42px 1fr 1fr;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .aisle {
+            height: 54px;
+        }
+
+        .seat-label {
+            position: relative;
+            margin: 0;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .seat-radio {
+            display: none;
+        }
+
+        .seat-box {
+            height: 54px;
+            border-radius: 14px;
+            border: 2px solid #d1d5db;
+            background-color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            user-select: none;
+        }
+
+        /* AVAILABLE */
+
+        .seat-box.available {
+            border-color: #198754;
+            color: #198754;
+            background-color: #f0fdf4;
+        }
+
+        .seat-box.available:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(25, 135, 84, 0.18);
+        }
+
+        /* SELECTED */
+
+        .seat-box.selected {
+            background-color: #0d6e3f !important;
+            color: #ffffff !important;
+            border-color: #0d6e3f !important;
+            box-shadow: 0 0 0 4px rgba(13, 110, 63, 0.35);
+            transform: translateY(-3px);
+            font-weight: 900;
+            letter-spacing: 0.5px;
+        }
+
+        .seat-box.selected::after {
+            content: "✓";
+            position: absolute;
+            top: 3px;
+            right: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        /* PENDING */
+
+        .seat-box.pending {
+            border-color: #f59e0b;
+            color: #92400e;
+            background-color: #fff7ed;
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        /* BOOKED */
+
+        .seat-box.booked {
+            border-color: #dc3545;
+            color: #842029;
+            background-color: #fff1f2;
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        /* LEGEND */
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            margin-right: 18px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .legend-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-right: 7px;
+        }
+
+        .dot-available {
+            background-color: #f0fdf4;
+            border: 2px solid #198754;
+        }
+
+        .dot-pending {
+            background-color: #fff7ed;
+            border: 2px solid #f59e0b;
+        }
+
+        .dot-booked {
+            background-color: #fff1f2;
+            border: 2px solid #dc3545;
+        }
+
+        /* FORM */
+
+        .form-control {
+            border-radius: 10px;
+            height: 44px;
+        }
+
+        .btn {
+            border-radius: 10px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .text-danger {
+            display: block;
+            margin-top: 5px;
+        }
+
+        /* BOOKING SUMMARY */
+
+        #selectedSeats {
+            min-height: 24px;
+            transition: 0.2s;
+        }
+
+        #totalPrice {
+            transition: 0.2s;
+        }
+
+        .navbar-custom {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 16px 32px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 800;
+            color: #111827;
+            text-decoration: none;
+        }
+
+        .brand:hover {
+            text-decoration: none;
+            color: #111827;
+        }
+
+        .brand span {
+            color: #0d6efd;
+        }
+
+        .user-box {
+            color: #6b7280;
+            font-size: 15px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 768px) {
+
+            .seat-map {
+                gap: 8px;
+            }
+
+            .seat-box {
+                height: 48px;
+                font-size: 14px;
+            }
+
+            .bus-shell {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar-custom d-flex justify-content-between align-items-center">
+    <a th:href="@{/booking}" class="brand">
+        Bus<span>Ticket</span>Pro
+    </a>
+
+    <div class="user-box">
+        Xin chào,
+        <strong th:text="${session.currentUsername} ?: 'khách hàng'">khách hàng</strong>
+        <a th:href="@{/booking}" class="btn btn-outline-primary btn-sm ml-3">Trang chủ</a>
+        <a th:href="@{/profile}" class="btn btn-outline-secondary btn-sm ml-2">Hồ sơ</a>
+        <a th:href="@{/auth/logout}" class="btn btn-outline-danger btn-sm ml-2">Đăng xuất</a>
+    </div>
+</nav>
+
+<div class="container page-wrapper">
+
+    <h2 class="page-title">Chọn ghế và đặt vé</h2>
+    <p class="page-subtitle">
+        Chọn ghế còn trống, nhập thông tin hành khách và xác nhận giữ vé.
+    </p>
+
+    <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+
+    <form th:action="@{/booking/tickets}" method="post" th:object="${bookingDTO}">
+        <input type="hidden" th:field="*{tripId}">
+
+        <div class="row">
+
+            <div class="col-lg-4 mb-4">
+                <div class="card trip-card mb-4">
+                    <div class="card-body">
+                        <h5 class="mb-3">Thông tin chuyến</h5>
+
+                        <div class="trip-info-row">
+                            <span class="trip-label">Tuyến</span>
+                            <span class="trip-value">
+                                <span th:text="${trip.originName}"></span>
+                                →
+                                <span th:text="${trip.destinationName}"></span>
+                            </span>
+                        </div>
+
+                        <div class="trip-info-row">
+                            <span class="trip-label">Giờ đi</span>
+                            <span class="trip-value"
+                                  th:text="${#temporals.format(trip.departureTime, 'dd/MM/yyyy HH:mm')}">
+                            </span>
+                        </div>
+
+                        <div class="trip-info-row">
+                            <span class="trip-label">Xe</span>
+                            <span class="trip-value" th:text="${trip.licensePlate}"></span>
+                        </div>
+
+                        <div class="trip-info-row">
+                            <span class="trip-label">Loại xe</span>
+                            <span class="trip-value" th:text="${trip.busType}"></span>
+                        </div>
+
+                        <div class="trip-info-row">
+                            <span class="trip-label">Tài xế</span>
+                            <span class="trip-value" th:text="${trip.driverName}"></span>
+                        </div>
+
+                        <div class="trip-info-row">
+                            <span class="trip-label">Giá vé</span>
+                            <span class="trip-value text-primary"
+                                  th:text="${#numbers.formatDecimal(trip.price, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card booking-card">
+                    <div class="card-body">
+                        <h5 class="mb-3">Thông tin hành khách</h5>
+
+                        <div class="form-group">
+                            <label>Họ tên hành khách</label>
+                            <input type="text" class="form-control" th:field="*{passengerName}"
+                                   placeholder="Nhập họ tên người đi">
+                            <small class="text-danger" th:errors="*{passengerName}"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Số điện thoại</label>
+                            <input type="text" class="form-control" th:field="*{phone}"
+                                   placeholder="Nhập số điện thoại">
+                            <small class="text-danger" th:errors="*{phone}"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email nhận thông tin vé</label>
+                            <input type="email" class="form-control" th:field="*{email}"
+                                   placeholder="Có thể khác email tài khoản">
+                            <small class="text-danger" th:errors="*{email}"></small>
+                            <small class="text-muted">
+                                Email này dùng để lưu theo vé, có thể khác email trong hồ sơ cá nhân.
+                            </small>
+                        </div>
+
+                        <small class="text-danger" th:errors="*{seatIds}"></small>
+
+                        <button type="submit" class="btn btn-primary btn-block mt-3">
+                            Xác nhận đặt vé
+                        </button>
+
+                        <a th:href="@{/booking/search}" class="btn btn-secondary btn-block mt-2">
+                            Quay lại tìm chuyến
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8 mb-4">
+                <div class="card bus-layout-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h5 class="mb-1">Sơ đồ ghế</h5>
+
+                                <small class="text-muted">Chọn nhiều ghế <span style="color:#198754;font-weight:bold">Còn trống</span> để đặt vé.</small>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <span class="legend-item">
+                                <span class="legend-dot dot-available"></span>
+                                Còn trống
+                            </span>
+                            <span class="legend-item">
+                                <span class="legend-dot dot-pending"></span>
+                                Đang giữ (không thể chọn)
+                            </span>
+                            <span class="legend-item">
+                                <span class="legend-dot dot-booked"></span>
+                                Đã đặt (không thể chọn)
+                            </span>
+                        </div>
+                        <div class="card border-0 shadow-sm mb-4">
+                            <div class="card-body d-flex justify-content-between align-items-center">
+
+                                <div>
+                                    <div class="text-muted small">
+                                        Ghế đã chọn
+                                    </div>
+
+                                    <div id="selectedSeats"
+                                         class="font-weight-bold text-primary">
+                                        Chưa chọn ghế
+                                    </div>
+                                </div>
+
+                                <div class="text-right">
+                                    <div class="text-muted small">
+                                        Tổng tiền
+                                    </div>
+
+                                    <h4 id="totalPrice"
+                                        class="mb-0 text-success font-weight-bold">
+                                        0 VNĐ
+                                    </h4>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="bus-shell">
+                            <div class="driver-area">
+                                <span class="driver-text">Đầu xe</span>
+                                <div class="wheel">☸</div>
+                            </div>
+
+                            <div class="seat-map">
+                                <th:block th:each="seat, iterStat : ${seats}">
+                                    <label class="seat-label">
+                                        <input type="checkbox"
+                                               class="seat-radio"
+                                               th:field="*{seatIds}"
+                                               th:value="${seat.id}"
+                                               th:data-price="${trip.price}"
+                                               th:data-seat="${seat.seatNumber}"
+                                               th:disabled="${seat.disabled}">
+
+                                        <span th:class="'seat-box ' + ${seat.status.name().toLowerCase()}"
+                                              th:text="${seat.seatNumber}">
+                                            A1
+                                        </span>
+                                    </label>
+
+                                    <div class="aisle" th:if="${iterStat.count % 4 == 2}"></div>
+                                </th:block>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </form>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+<script>
+    const seatCheckboxes =
+        document.querySelectorAll('.seat-radio:not(:disabled)');
+
+    const totalPriceElement =
+        document.getElementById('totalPrice');
+
+    const selectedSeatsElement =
+        document.getElementById('selectedSeats');
+
+    function formatMoney(number) {
+        return new Intl.NumberFormat('vi-VN')
+            .format(number);
+    }
+
+    function updateBookingInfo() {
+        let total = 0;
+        let selectedSeats = [];
+        seatCheckboxes.forEach(seat => {
+            const seatBox = seat.closest('.seat-label').querySelector('.seat-box');
+
+            if (seat.checked) {
+                const price =
+                    parseFloat(seat.dataset.price);
+                total += price;
+                selectedSeats.push(
+                    seat.dataset.seat
+                );
+                seatBox.classList.add('selected');
+            } else {
+                seatBox.classList.remove('selected');
+            }
+        });
+
+        totalPriceElement.innerText =
+            formatMoney(total) + ' VNĐ';
+        if (selectedSeats.length > 0) {
+            selectedSeatsElement.innerText =
+                selectedSeats.join(', ');
+        } else {
+
+            selectedSeatsElement.innerText =
+                'Chưa chọn ghế';
+        }
+    }
+    seatCheckboxes.forEach(seat => {
+
+        seat.addEventListener(
+            'change',
+            updateBookingInfo
+        );
+    });
+    updateBookingInfo();
+
+</script>
+
+</body>
+</html>

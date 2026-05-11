@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Biểu mẫu tuyến đường</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background-color: #f5f7fb;
+            font-family: Arial, sans-serif;
+            color: #1f2937;
+        }
+
+        .sidebar {
+            width: 260px;
+            min-height: 100vh;
+            background-color: #ffffff;
+            border-right: 1px solid #e5e7eb;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        .brand-box {
+            padding: 24px 22px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background-color: #0d6efd;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 12px;
+        }
+
+        .brand-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .brand-subtitle {
+            font-size: 13px;
+            color: #6c757d;
+            margin: 0;
+        }
+
+        .sidebar-section {
+            padding: 20px 16px 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #adb5bd;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 18px;
+            margin: 4px 12px;
+            border-radius: 8px;
+            color: #5f6b7a;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .sidebar-link:hover {
+            background-color: #eef5ff;
+            color: #0d6efd;
+            text-decoration: none;
+        }
+
+        .sidebar-link.active {
+            background-color: #e7f1ff;
+            color: #0d6efd;
+            font-weight: 600;
+        }
+
+        .sidebar-icon {
+            width: 24px;
+            margin-right: 10px;
+            text-align: center;
+        }
+
+        .sidebar-user {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 18px 20px;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #0d6efd;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 72px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .page-content {
+            padding: 32px;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .page-subtitle {
+            color: #6c757d;
+            margin-bottom: 0;
+        }
+
+        .top-button {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+            background-color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+            text-decoration: none;
+            margin-left: 8px;
+        }
+
+        .top-button:hover {
+            background-color: #f1f5f9;
+            color: #0d6efd;
+            text-decoration: none;
+        }
+
+        .form-wrapper {
+            display: grid;
+            grid-template-columns: minmax(0, 760px) minmax(260px, 1fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .form-card {
+            background-color: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+            overflow: hidden;
+        }
+
+        .form-card-header {
+            padding: 22px 24px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .form-card-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .form-card-subtitle {
+            color: #6c757d;
+            font-size: 14px;
+            margin: 4px 0 0;
+        }
+
+        .form-card-body {
+            padding: 24px;
+        }
+
+        label {
+            font-weight: 700;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            height: 46px;
+            border-radius: 11px;
+            border: 1px solid #d1d5db;
+        }
+
+        .form-control:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.12);
+        }
+
+        .field-note {
+            font-size: 13px;
+            color: #6c757d;
+            margin-top: 6px;
+        }
+
+        .text-danger {
+            display: block;
+            margin-top: 6px;
+            font-size: 13px;
+        }
+
+        .btn {
+            border-radius: 10px;
+            font-weight: 600;
+            padding: 8px 16px;
+        }
+
+        .alert {
+            border-radius: 12px;
+            border: none;
+        }
+
+        .info-card {
+            background-color: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+            padding: 22px;
+        }
+
+        .info-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background-color: #e8f7ef;
+            color: #198754;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 16px;
+        }
+
+        .info-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .info-text {
+            color: #6c757d;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .rule-list {
+            padding-left: 18px;
+            margin: 14px 0 0;
+            color: #6c757d;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 992px) {
+            .sidebar {
+                position: static;
+                width: 100%;
+                min-height: auto;
+            }
+
+            .sidebar-user {
+                position: static;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .topbar {
+                height: auto;
+                padding: 18px;
+            }
+
+            .page-content {
+                padding: 20px;
+            }
+
+            .form-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="brand-box">
+        <div class="brand-icon">BT</div>
+        <div>
+            <p class="brand-title">BusAdmin</p>
+            <p class="brand-subtitle">Quản trị hệ thống</p>
+        </div>
+    </div>
+
+    <div class="sidebar-section">Tổng quan</div>
+    <a href="/admin" th:href="@{/admin}" class="sidebar-link">
+        <span class="sidebar-icon">▦</span>
+        Dashboard
+    </a>
+
+    <div class="sidebar-section">Quản lý</div>
+
+    <a href="/admin/buses" th:href="@{/admin/buses}" class="sidebar-link">
+        <span class="sidebar-icon">🚌</span>
+        Danh mục xe
+    </a>
+
+    <a href="/admin/routes" th:href="@{/admin/routes}" class="sidebar-link active">
+        <span class="sidebar-icon">↔</span>
+        Tuyến đường
+    </a>
+
+    <a href="#" class="sidebar-link" onclick="alert('Chức năng địa điểm sẽ phát triển sau'); return false;">
+        <span class="sidebar-icon">📍</span>
+        Địa điểm
+    </a>
+
+    <a href="#" class="sidebar-link">
+        <span class="sidebar-icon">👥</span>
+        Tài khoản
+    </a>
+
+    <div class="sidebar-section">Hệ thống</div>
+    <a href="#" class="sidebar-link">
+        <span class="sidebar-icon">📊</span>
+        Báo cáo
+    </a>
+
+    <div class="sidebar-user">
+        <div class="d-flex align-items-center">
+            <div class="avatar">AD</div>
+            <div>
+                <div style="font-weight: 600;" th:text="${session.currentUsername} ?: 'Admin'">Admin</div>
+                <div style="font-size: 13px; color: #6c757d;">Quản trị viên</div>
+            </div>
+        </div>
+
+        <a href="/auth/logout" th:href="@{/auth/logout}" title="Đăng xuất"
+           style="color: #6c757d; text-decoration: none;">⎋</a>
+    </div>
+</div>
+
+<div class="main-content">
+
+    <div class="topbar">
+        <div>
+            <h5 class="mb-1"
+                th:text="${routeDTO.id == null ? 'Thêm tuyến đường' : 'Cập nhật tuyến đường'}">
+                Thêm tuyến đường
+            </h5>
+            <small class="text-muted">Admin / Quản lý tuyến đường / Biểu mẫu</small>
+        </div>
+
+        <div>
+            <a href="/admin" th:href="@{/admin}" class="top-button">⌂</a>
+            <a href="/profile" th:href="@{/profile}" class="top-button">👤</a>
+        </div>
+    </div>
+
+    <div class="page-content">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="page-title"
+                    th:text="${routeDTO.id == null ? 'Thêm tuyến đường mới' : 'Cập nhật tuyến đường'}">
+                    Thêm tuyến đường mới
+                </h2>
+                <p class="page-subtitle">
+                    Chọn điểm đi và điểm đến để thiết lập tuyến xe đang khai thác.
+                </p>
+            </div>
+
+            <a href="/admin/routes" th:href="@{/admin/routes}" class="btn btn-secondary">
+                Quay lại danh sách
+            </a>
+        </div>
+
+        <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+
+        <div class="form-wrapper">
+
+            <div class="form-card">
+                <div class="form-card-header">
+                    <h5 class="form-card-title">Thông tin tuyến đường</h5>
+                    <p class="form-card-subtitle">
+                        Tuyến đường chỉ gồm điểm đi và điểm đến. Giá vé sẽ nhập ở phần chuyến xe.
+                    </p>
+                </div>
+
+                <div class="form-card-body">
+                    <form th:action="@{/admin/routes/save}" method="post" th:object="${routeDTO}">
+
+                        <input type="hidden" th:field="*{id}">
+
+                        <div class="form-group">
+                            <label>Điểm đi</label>
+                            <select class="form-control" th:field="*{originId}">
+                                <option value="">-- Chọn điểm đi --</option>
+                                <option th:each="location : ${locations}"
+                                        th:value="${location.id}"
+                                        th:text="${location.name}">
+                                    Hà Nội
+                                </option>
+                            </select>
+                            <div class="field-note">
+                                Chọn tỉnh/thành nơi chuyến xe bắt đầu.
+                            </div>
+                            <small class="text-danger" th:errors="*{originId}"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Điểm đến</label>
+                            <select class="form-control" th:field="*{destinationId}">
+                                <option value="">-- Chọn điểm đến --</option>
+                                <option th:each="location : ${locations}"
+                                        th:value="${location.id}"
+                                        th:text="${location.name}">
+                                    Hải Phòng
+                                </option>
+                            </select>
+                            <div class="field-note">
+                                Điểm đến không được trùng với điểm đi.
+                            </div>
+                            <small class="text-danger" th:errors="*{destinationId}"></small>
+                        </div>
+
+                        <div class="d-flex align-items-center mt-4">
+                            <button type="submit" class="btn btn-primary">
+                                Lưu tuyến đường
+                            </button>
+
+                            <a href="/admin/routes" th:href="@{/admin/routes}" class="btn btn-light ml-2">
+                                Hủy
+                            </a>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon">↔</div>
+
+                <h5 class="info-title">Ghi chú nghiệp vụ</h5>
+
+                <p class="info-text">
+                    Tuyến đường dùng để định nghĩa cặp điểm đi - điểm đến. Hệ thống không còn tính giá vé theo số km.
+                </p>
+
+                <ul class="rule-list">
+                    <li>Không chọn điểm đi trùng điểm đến.</li>
+                    <li>Không tạo trùng một tuyến đã tồn tại.</li>
+                    <li>Giá vé chính thức sẽ nhập khi tạo chuyến xe.</li>
+                    <li>Nếu tuyến đã có chuyến xe sử dụng, hệ thống sẽ không cho xóa tuyến.</li>
+                </ul>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
+</body>
+</html>

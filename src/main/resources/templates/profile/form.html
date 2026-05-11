@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Hồ sơ cá nhân</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background-color: #f5f7fb;
+            font-family: Arial, sans-serif;
+        }
+
+        .page-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 15px;
+        }
+
+        .profile-card {
+            width: 100%;
+            max-width: 760px;
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+            overflow: hidden;
+        }
+
+        .profile-header {
+            padding: 28px 32px;
+            border-bottom: 1px solid #e5e7eb;
+            background: linear-gradient(135deg, #0d6efd, #4dabf7);
+            color: #ffffff;
+        }
+
+        .profile-header h2 {
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .profile-header p {
+            margin: 6px 0 0;
+            opacity: 0.9;
+        }
+
+        .profile-body {
+            padding: 32px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            height: 44px;
+        }
+
+        .action-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 28px;
+            padding-top: 22px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .btn {
+            border-radius: 10px;
+            padding: 9px 18px;
+        }
+
+        .user-note {
+            background-color: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 14px 16px;
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+    <div class="profile-card">
+
+        <div class="profile-header">
+            <h2>Hồ sơ cá nhân</h2>
+            <p>Cập nhật thông tin liên hệ dùng cho hệ thống đặt vé xe.</p>
+        </div>
+
+        <div class="profile-body">
+
+            <div class="user-note">
+                Thông tin này dùng để nhận diện tài khoản và hỗ trợ quá trình đặt vé, xác nhận vé.
+            </div>
+
+            <form th:action="@{/profile/update}" method="post" th:object="${profileDTO}">
+
+                <div class="form-group">
+                    <label>Họ tên</label>
+                    <input type="text" class="form-control" th:field="*{fullName}"
+                           placeholder="Nhập họ tên">
+                    <small class="text-danger" th:errors="*{fullName}"></small>
+                </div>
+
+                <div class="form-group">
+                    <label>Số điện thoại</label>
+                    <input type="text" class="form-control" th:field="*{phone}"
+                           placeholder="Nhập số điện thoại">
+                    <small class="text-danger" th:errors="*{phone}"></small>
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" class="form-control" th:field="*{email}"
+                           placeholder="Nhập email">
+                    <small class="text-danger" th:errors="*{email}"></small>
+                </div>
+
+                <div class="form-group">
+                    <label>Địa chỉ</label>
+                    <input type="text" class="form-control" th:field="*{address}"
+                           placeholder="Nhập địa chỉ">
+                    <small class="text-danger" th:errors="*{address}"></small>
+                </div>
+
+                <div class="action-bar">
+                    <a th:href="@{${backUrl}}" class="btn btn-secondary">
+                        Quay lại
+                    </a>
+
+                    <div>
+                        <button type="submit" class="btn btn-primary">
+                            Cập nhật
+                        </button>
+                        <a th:href="@{/auth/logout}" class="btn btn-danger">
+                            Đăng xuất
+                        </a>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
+</body>
+</html>

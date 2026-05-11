@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background-color: #f5f7fb;
+            font-family: Arial, sans-serif;
+        }
+
+        .sidebar {
+            width: 260px;
+            min-height: 100vh;
+            background-color: #ffffff;
+            border-right: 1px solid #e5e7eb;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        .brand-box {
+            padding: 24px 22px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background-color: #0d6efd;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 12px;
+        }
+
+        .brand-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .brand-subtitle {
+            font-size: 13px;
+            color: #6c757d;
+            margin: 0;
+        }
+
+        .sidebar-section {
+            padding: 20px 16px 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #adb5bd;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 18px;
+            margin: 4px 12px;
+            border-radius: 8px;
+            color: #5f6b7a;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .sidebar-link:hover {
+            background-color: #eef5ff;
+            color: #0d6efd;
+            text-decoration: none;
+        }
+
+        .sidebar-link.active {
+            background-color: #e7f1ff;
+            color: #0d6efd;
+            font-weight: 600;
+        }
+
+        .sidebar-icon {
+            width: 24px;
+            margin-right: 10px;
+            text-align: center;
+        }
+
+        .sidebar-user {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 18px 20px;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #0d6efd;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 72px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .page-content {
+            padding: 32px;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .page-subtitle {
+            color: #6c757d;
+            margin-bottom: 28px;
+        }
+
+        .dashboard-card {
+            border: none;
+            border-radius: 14px;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+            transition: 0.2s;
+            height: 100%;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.1);
+        }
+
+        .dashboard-card .card-body {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .card-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 16px;
+        }
+
+        .icon-blue {
+            background-color: #e7f1ff;
+            color: #0d6efd;
+        }
+
+        .icon-green {
+            background-color: #e8f7ef;
+            color: #198754;
+        }
+
+        .icon-orange {
+            background-color: #fff3cd;
+            color: #cc8a00;
+        }
+
+        .icon-purple {
+            background-color: #f1e8ff;
+            color: #6f42c1;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .card-text {
+            color: #6c757d;
+            font-size: 14px;
+            line-height: 1.55;
+            min-height: 44px;
+        }
+
+        .card-action {
+            margin-top: auto;
+        }
+
+        .stat-box {
+            background-color: #ffffff;
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            color: #6c757d;
+            font-size: 14px;
+        }
+
+        .top-button {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+            background-color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+            text-decoration: none;
+            margin-left: 8px;
+        }
+
+        .top-button:hover {
+            background-color: #f1f5f9;
+            text-decoration: none;
+            color: #0d6efd;
+        }
+
+        .btn {
+            border-radius: 10px;
+            font-weight: 600;
+            padding: 8px 16px;
+        }
+
+        @media (max-width: 992px) {
+            .sidebar {
+                position: static;
+                width: 100%;
+                min-height: auto;
+            }
+
+            .sidebar-user {
+                position: static;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .topbar {
+                height: auto;
+                padding: 18px;
+            }
+
+            .page-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="brand-box">
+        <div class="brand-icon">BT</div>
+        <div>
+            <p class="brand-title">BusAdmin</p>
+            <p class="brand-subtitle">Quản trị hệ thống</p>
+        </div>
+    </div>
+
+    <div class="sidebar-section">Tổng quan</div>
+    <a th:href="@{/admin}" class="sidebar-link active">
+        <span class="sidebar-icon">▦</span>
+        Dashboard
+    </a>
+
+    <div class="sidebar-section">Quản lý</div>
+    <a th:href="@{/admin/buses}" class="sidebar-link">
+        <span class="sidebar-icon">🚌</span>
+        Danh mục xe
+    </a>
+
+    <a th:href="@{/admin/routes}" class="sidebar-link">
+        <span class="sidebar-icon">↔</span>
+        Tuyến đường
+    </a>
+
+    <a th:href="@{/admin/locations}" class="sidebar-link">
+        <span class="sidebar-icon">📍</span>
+        Địa điểm
+    </a>
+
+    <a href="#" class="sidebar-link">
+        <span class="sidebar-icon">👥</span>
+        Tài khoản
+    </a>
+
+    <div class="sidebar-section">Hệ thống</div>
+    <a href="#" class="sidebar-link">
+        <span class="sidebar-icon">📊</span>
+        Báo cáo
+    </a>
+
+    <div class="sidebar-user">
+        <div class="d-flex align-items-center">
+            <div class="avatar">AD</div>
+            <div>
+                <div style="font-weight: 600;" th:text="${session.currentUsername} ?: 'Admin'">Admin</div>
+                <div style="font-size: 13px; color: #6c757d;">Quản trị viên</div>
+            </div>
+        </div>
+
+        <a th:href="@{/auth/logout}" title="Đăng xuất" style="color: #6c757d; text-decoration: none;">⎋</a>
+    </div>
+</div>
+
+<div class="main-content">
+
+    <div class="topbar">
+        <div>
+            <h5 class="mb-1">Dashboard</h5>
+            <small class="text-muted">Admin / Tổng quan hệ thống</small>
+        </div>
+
+        <div>
+            <a th:href="@{/admin}" class="top-button">⌂</a>
+            <a th:href="@{/profile}" class="top-button">👤</a>
+        </div>
+    </div>
+
+    <div class="page-content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="page-title">Trang quản trị hệ thống</h2>
+                <p class="page-subtitle">Quản lý hệ thống đặt vé xe khách Bus Ticket Pro</p>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-3 mb-3">
+                <div class="stat-box">
+                    <div class="stat-number" th:text="${totalBuses}">--</div>
+                    <div class="stat-label">Tổng số xe</div>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <div class="stat-box">
+                    <div class="stat-number" th:text="${totalRoutes}">--</div>
+                    <div class="stat-label">Tuyến đường</div>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <div class="stat-box">
+                    <div class="stat-number" th:text="${totalTrips}">--</div>
+                    <div class="stat-label">Chuyến xe</div>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <div class="stat-box">
+                    <div class="stat-number" th:text="${totalTickets}">--</div>
+                    <div class="stat-label">Vé đã đặt</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-3 mb-4 d-flex">
+                <div class="card dashboard-card w-100">
+                    <div class="card-body">
+                        <div class="card-icon icon-blue">🚌</div>
+                        <h5 class="card-title">Danh mục xe</h5>
+                        <p class="card-text">
+                            Thêm, sửa, xóa và theo dõi danh sách xe trong hệ thống.
+                        </p>
+
+                        <div class="card-action">
+                            <a th:href="@{/admin/buses}" class="btn btn-primary btn-sm">
+                                Quản lý xe
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-4 d-flex">
+                <div class="card dashboard-card w-100">
+                    <div class="card-body">
+                        <div class="card-icon icon-green">↔</div>
+                        <h5 class="card-title">Tuyến đường</h5>
+                        <p class="card-text">
+                            Thêm, sửa, xóa và quản lý các tuyến xe đang khai thác trong hệ thống.
+                        </p>
+
+                        <div class="card-action">
+                            <a th:href="@{/admin/routes}" class="btn btn-success btn-sm">
+                                Quản lý tuyến
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-4 d-flex">
+                <div class="card dashboard-card w-100">
+                    <div class="card-body">
+                        <div class="card-icon icon-orange">📍</div>
+                        <h5 class="card-title">Địa điểm</h5>
+                        <p class="card-text">
+                            Quản lý nền tảng điểm đi và điểm đến của hệ thống.
+                        </p>
+
+                        <div class="card-action">
+                            <a th:href="@{/admin/locations}" class="btn btn-warning btn-sm">
+                                Quản lý địa điểm
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-4 d-flex">
+                <div class="card dashboard-card w-100">
+                    <div class="card-body">
+                        <div class="card-icon icon-purple">📊</div>
+                        <h5 class="card-title">Báo cáo</h5>
+                        <p class="card-text">
+                            Thống kê doanh thu, lượt đặt vé và tình trạng vận hành.
+                        </p>
+
+                        <div class="card-action">
+                            <a href="#" class="btn btn-secondary btn-sm disabled">
+                                Xem sau
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card dashboard-card mt-2">
+            <div class="card-body">
+                <h5 class="card-title">Ghi chú nghiệp vụ</h5>
+                <p class="card-text mb-0">
+                    Admin có thể quản lý danh mục xe và tuyến đường.
+                    Sau này khi tạo chuyến xe, hệ thống sẽ chọn tuyến đường, chọn xe, nhập giờ đi, giá vé
+                    và tự sinh ghế theo số ghế của xe.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
+</body>
+</html>

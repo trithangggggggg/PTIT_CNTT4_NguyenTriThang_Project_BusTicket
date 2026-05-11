@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Quản lý tuyến đường</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background-color: #f5f7fb;
+            font-family: Arial, sans-serif;
+            color: #1f2937;
+        }
+
+        .sidebar {
+            width: 260px;
+            min-height: 100vh;
+            background-color: #ffffff;
+            border-right: 1px solid #e5e7eb;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        .brand-box {
+            padding: 24px 22px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background-color: #0d6efd;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 12px;
+        }
+
+        .brand-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .brand-subtitle {
+            font-size: 13px;
+            color: #6c757d;
+            margin: 0;
+        }
+
+        .sidebar-section {
+            padding: 20px 16px 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #adb5bd;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 18px;
+            margin: 4px 12px;
+            border-radius: 8px;
+            color: #5f6b7a;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .sidebar-link:hover {
+            background-color: #eef5ff;
+            color: #0d6efd;
+            text-decoration: none;
+        }
+
+        .sidebar-link.active {
+            background-color: #e7f1ff;
+            color: #0d6efd;
+            font-weight: 600;
+        }
+
+        .sidebar-icon {
+            width: 24px;
+            margin-right: 10px;
+            text-align: center;
+        }
+
+        .sidebar-user {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 18px 20px;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #0d6efd;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 72px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .page-content {
+            padding: 32px;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .page-subtitle {
+            color: #6c757d;
+            margin-bottom: 0;
+        }
+
+        .top-button {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+            background-color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+            text-decoration: none;
+            margin-left: 8px;
+        }
+
+        .top-button:hover {
+            background-color: #f1f5f9;
+            color: #0d6efd;
+            text-decoration: none;
+        }
+
+        .stat-box {
+            background-color: #ffffff;
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+            height: 100%;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .stat-label {
+            color: #6c757d;
+            font-size: 14px;
+        }
+
+        .table-card {
+            background-color: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+            overflow: hidden;
+        }
+
+        .table-toolbar {
+            padding: 22px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .toolbar-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .toolbar-subtitle {
+            color: #6c757d;
+            font-size: 14px;
+            margin: 4px 0 0;
+        }
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table thead th {
+            background-color: #f8fafc;
+            color: #6b7280;
+            font-size: 13px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 16px;
+        }
+
+        .table tbody td {
+            padding: 16px;
+            vertical-align: middle;
+            border-top: 1px solid #edf2f7;
+        }
+
+        .route-code {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background-color: #e7f1ff;
+            color: #0d6efd;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+        }
+
+        .location-name {
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .route-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 13px;
+            background-color: #e8f7ef;
+            color: #198754;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .route-arrow {
+            margin: 0 8px;
+            color: #198754;
+            font-weight: 900;
+        }
+
+        .action-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            margin-right: 5px;
+            border: none;
+            font-weight: 700;
+        }
+
+        .action-btn:hover {
+            text-decoration: none;
+        }
+
+        .btn-edit {
+            background-color: #e7f1ff;
+            color: #0d6efd;
+        }
+
+        .btn-delete {
+            background-color: #fff1f2;
+            color: #dc3545;
+        }
+
+        .empty-box {
+            padding: 50px;
+            text-align: center;
+            color: #6c757d;
+        }
+
+        .alert {
+            border-radius: 12px;
+            border: none;
+        }
+
+        .btn {
+            border-radius: 10px;
+            font-weight: 600;
+            padding: 8px 16px;
+        }
+
+        @media (max-width: 992px) {
+            .sidebar {
+                position: static;
+                width: 100%;
+                min-height: auto;
+            }
+
+            .sidebar-user {
+                position: static;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .topbar {
+                height: auto;
+                padding: 18px;
+            }
+
+            .page-content {
+                padding: 20px;
+            }
+
+            .table-toolbar {
+                display: block;
+            }
+
+            .table-toolbar .btn {
+                margin-top: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="brand-box">
+        <div class="brand-icon">BT</div>
+        <div>
+            <p class="brand-title">BusAdmin</p>
+            <p class="brand-subtitle">Quản trị hệ thống</p>
+        </div>
+    </div>
+
+    <div class="sidebar-section">Tổng quan</div>
+    <a href="/admin" th:href="@{/admin}" class="sidebar-link">
+        <span class="sidebar-icon">▦</span>
+        Dashboard
+    </a>
+
+    <div class="sidebar-section">Quản lý</div>
+
+    <a href="/admin/buses" th:href="@{/admin/buses}" class="sidebar-link">
+        <span class="sidebar-icon">🚌</span>
+        Danh mục xe
+    </a>
+
+    <a href="/admin/routes" th:href="@{/admin/routes}" class="sidebar-link active">
+        <span class="sidebar-icon">↔</span>
+        Tuyến đường
+    </a>
+
+    <a href="#" class="sidebar-link" onclick="alert('Chức năng địa điểm sẽ phát triển sau'); return false;">
+        <span class="sidebar-icon">📍</span>
+        Địa điểm
+    </a>
+
+    <a href="#" class="sidebar-link">
+        <span class="sidebar-icon">👥</span>
+        Tài khoản
+    </a>
+
+    <div class="sidebar-section">Hệ thống</div>
+    <a href="#" class="sidebar-link">
+        <span class="sidebar-icon">📊</span>
+        Báo cáo
+    </a>
+
+    <div class="sidebar-user">
+        <div class="d-flex align-items-center">
+            <div class="avatar">AD</div>
+            <div>
+                <div style="font-weight: 600;" th:text="${session.currentUsername} ?: 'Admin'">Admin</div>
+                <div style="font-size: 13px; color: #6c757d;">Quản trị viên</div>
+            </div>
+        </div>
+
+        <a href="/auth/logout" th:href="@{/auth/logout}" title="Đăng xuất"
+           style="color: #6c757d; text-decoration: none;">⎋</a>
+    </div>
+</div>
+
+<div class="main-content">
+
+    <div class="topbar">
+        <div>
+            <h5 class="mb-1">Tuyến đường</h5>
+            <small class="text-muted">Admin / Quản lý tuyến đường</small>
+        </div>
+
+        <div>
+            <a href="/admin" th:href="@{/admin}" class="top-button">⌂</a>
+            <a href="/profile" th:href="@{/profile}" class="top-button">👤</a>
+        </div>
+    </div>
+
+    <div class="page-content">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="page-title">Quản lý tuyến đường</h2>
+                <p class="page-subtitle">
+                    Thiết lập các tuyến xe bằng cách chọn điểm đi và điểm đến trong hệ thống.
+                </p>
+            </div>
+
+<!--            <a href="/admin/routes/add" th:href="@{/admin/routes/add}" class="btn btn-primary">-->
+<!--                + Thêm tuyến đường-->
+<!--            </a>-->
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-4 mb-3">
+                <div class="stat-box">
+                    <div class="stat-number" th:text="${#lists.size(routes)}">0</div>
+                    <div class="stat-label">Tổng tuyến đường</div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="stat-box">
+                    <div class="stat-number">↔</div>
+                    <div class="stat-label">Quản lý theo điểm đi - điểm đến</div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="stat-box">
+                    <div class="stat-number">₫</div>
+                    <div class="stat-label">Giá vé nhập khi tạo chuyến xe</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+        <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+
+        <div class="table-card">
+
+            <div class="table-toolbar">
+                <div>
+                    <h5 class="toolbar-title">Danh sách tuyến đang khai thác</h5>
+                    <p class="toolbar-subtitle">
+                        Mỗi tuyến gồm một điểm đi và một điểm đến. Không tính giá vé theo số km.
+                    </p>
+                </div>
+
+                <a href="/admin/routes/add" th:href="@{/admin/routes/add}" class="btn btn-primary">
+                    + Tạo tuyến mới
+                </a>
+            </div>
+
+            <div th:if="${#lists.isEmpty(routes)}" class="empty-box">
+                <h5>Chưa có tuyến đường nào</h5>
+                <p>Hãy thêm tuyến đầu tiên để bắt đầu tạo chuyến xe.</p>
+                <a href="/admin/routes/add" th:href="@{/admin/routes/add}" class="btn btn-primary">
+                    Thêm tuyến đường
+                </a>
+            </div>
+
+            <div class="table-responsive" th:if="${!#lists.isEmpty(routes)}">
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Điểm đi</th>
+                        <th>Điểm đến</th>
+                        <th>Tuyến đường</th>
+                        <th style="width: 150px;">Thao tác</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="route, iterStat : ${routes}">
+                        <td>
+                            <span class="route-code" th:text="${iterStat.count}">1</span>
+                        </td>
+
+                        <td>
+                            <span class="location-name" th:text="${route.origin.name}">Hà Nội</span>
+                        </td>
+
+                        <td>
+                            <span class="location-name" th:text="${route.destination.name}">Hải Phòng</span>
+                        </td>
+
+                        <td>
+                            <span class="route-badge">
+                                <span th:text="${route.origin.name}">Hà Nội</span>
+                                <span class="route-arrow">→</span>
+                                <span th:text="${route.destination.name}">Hải Phòng</span>
+                            </span>
+                        </td>
+
+                        <td>
+                            <a th:href="@{/admin/routes/edit/{id}(id=${route.id})}"
+                               class="action-btn btn-edit"
+                               title="Sửa tuyến đường">
+                                ✎
+                            </a>
+
+                            <a th:href="@{/admin/routes/delete/{id}(id=${route.id})}"
+                               class="action-btn btn-delete"
+                               title="Xóa tuyến đường"
+                               onclick="return confirm('Bạn có chắc muốn xóa tuyến đường này không?')">
+                                🗑
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
+</body>
+</html>

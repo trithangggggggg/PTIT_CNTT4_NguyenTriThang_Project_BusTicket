@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Đặt vé xe khách</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background-color: #f5f7fb;
+            font-family: Arial, sans-serif;
+            color: #1f2937;
+        }
+
+        .navbar-custom {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 16px 32px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 800;
+            color: #111827;
+            text-decoration: none;
+        }
+
+        .brand:hover {
+            color: #111827;
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: #0d6efd;
+        }
+
+        .main-wrapper {
+            padding: 38px 0 60px;
+        }
+
+        .hero-card {
+            background:
+                    linear-gradient(rgba(13, 110, 253, 0.82), rgba(0, 51, 102, 0.88)),
+                    url('/bus-bg.jpg') center/cover no-repeat;
+            color: #ffffff;
+            border-radius: 22px;
+            padding: 46px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+            margin-bottom: 32px;
+        }
+
+        .hero-title {
+            font-size: 40px;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .hero-text {
+            font-size: 17px;
+            max-width: 680px;
+            opacity: 0.95;
+            margin-bottom: 28px;
+        }
+
+        .quick-search {
+            background-color: #ffffff;
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+            margin-top: -58px;
+            margin-bottom: 34px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .quick-search-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .quick-search-text {
+            color: #6b7280;
+            margin-bottom: 20px;
+        }
+
+        .feature-card {
+            background-color: #ffffff;
+            border: none;
+            border-radius: 18px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+            height: 100%;
+            transition: 0.2s;
+
+            display: flex;
+            flex-direction: column;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.1);
+        }
+
+        .feature-card .card-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 18px;
+        }
+
+        .icon-blue {
+            background-color: #e7f1ff;
+            color: #0d6efd;
+        }
+
+        .icon-green {
+            background-color: #e8f7ef;
+            color: #198754;
+        }
+
+        .icon-orange {
+            background-color: #fff3cd;
+            color: #cc8a00;
+        }
+
+        .icon-purple {
+            background-color: #f1e8ff;
+            color: #6f42c1;
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .card-text {
+            color: #6b7280;
+            font-size: 15px;
+            line-height: 1.65;
+            margin-bottom: 22px;
+            flex-grow: 1;
+        }
+
+        .feature-action {
+            margin-top: auto;
+        }
+
+        .feature-action .btn {
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .btn {
+            border-radius: 11px;
+            padding: 9px 18px;
+            font-weight: 600;
+        }
+
+        .info-section {
+            background-color: #ffffff;
+            border-radius: 18px;
+            padding: 26px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+            margin-top: 32px;
+        }
+
+        .step-box {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 18px;
+        }
+
+        .step-number {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background-color: #0d6efd;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: 14px;
+            flex-shrink: 0;
+        }
+
+        .step-title {
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .step-text {
+            color: #6b7280;
+            margin: 0;
+        }
+
+        .user-box {
+            color: #6b7280;
+            font-size: 15px;
+        }
+
+        .alert {
+            border-radius: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .navbar-custom {
+                padding: 14px 18px;
+                flex-direction: column;
+                align-items: flex-start !important;
+            }
+
+            .user-box {
+                margin-top: 12px;
+            }
+
+            .hero-card {
+                padding: 32px 24px;
+            }
+
+            .hero-title {
+                font-size: 30px;
+            }
+
+            .quick-search {
+                margin-top: -42px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar-custom d-flex justify-content-between align-items-center">
+    <a th:href="@{/booking}" class="brand">
+        Bus<span>Ticket</span>Pro
+    </a>
+
+    <div class="user-box">
+        Xin chào,
+        <strong th:text="${session.currentUsername} ?: 'khách hàng'">khách hàng</strong>
+        <a th:href="@{/profile}" class="btn btn-outline-secondary btn-sm ml-3">Hồ sơ</a>
+        <a th:href="@{/booking/my-tickets}" class="btn btn-outline-primary btn-sm ml-2">Vé của tôi</a>
+        <a th:href="@{/auth/logout}" class="btn btn-outline-danger btn-sm ml-2">Đăng xuất</a>
+    </div>
+</nav>
+
+<div class="container main-wrapper">
+
+    <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+    <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+
+    <div class="hero-card">
+        <h1 class="hero-title">Đặt vé xe khách dễ dàng</h1>
+        <p class="hero-text">
+            Tra cứu chuyến xe, chọn ghế còn trống, đặt vé và theo dõi thông tin vé của bạn trong một luồng đơn giản.
+        </p>
+
+        <a th:href="@{/booking/search}" class="btn btn-light mr-2">
+            Tra cứu chuyến xe
+        </a>
+        <a th:href="@{/booking/tickets}" class="btn btn-outline-light">
+            Tra cứu vé đã đặt
+        </a>
+    </div>
+
+    <div class="quick-search">
+        <h4 class="quick-search-title">Bạn muốn đi đâu hôm nay?</h4>
+        <p class="quick-search-text">
+            Bắt đầu bằng việc tìm chuyến xe theo điểm đi, điểm đến và ngày khởi hành.
+        </p>
+
+        <a th:href="@{/booking/search}" class="btn btn-primary">
+            Tìm chuyến xe ngay
+        </a>
+    </div>
+
+    <div class="row">
+        <div class="col-md-3 mb-4 d-flex">
+            <div class="card feature-card w-100">
+                <div class="card-body">
+                    <div class="feature-icon icon-blue">🔎</div>
+                    <h5 class="card-title">Tra cứu chuyến</h5>
+                    <p class="card-text">
+                        Tìm chuyến xe theo tuyến đường và ngày đi phù hợp với nhu cầu của bạn.
+                    </p>
+                    <div class="feature-action">
+                        <a th:href="@{/booking/search}" class="btn btn-primary btn-sm">
+                            Tìm chuyến
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4 d-flex">
+            <div class="card feature-card w-100">
+                <div class="card-body">
+                    <div class="feature-icon icon-green">💺</div>
+                    <h5 class="card-title">Chọn ghế</h5>
+                    <p class="card-text">
+                        Xem sơ đồ ghế, chọn ghế còn trống và tránh ghế đã được giữ hoặc đã đặt.
+                    </p>
+                    <div class="feature-action">
+                        <a th:href="@{/booking/search}" class="btn btn-success btn-sm">
+                            Chọn chuyến trước
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4 d-flex">
+            <div class="card feature-card w-100">
+                <div class="card-body">
+                    <div class="feature-icon icon-orange">🎫</div>
+                    <h5 class="card-title">Tra cứu vé</h5>
+                    <p class="card-text">
+                        Nhập mã vé và số điện thoại để xem đầy đủ thông tin vé đã đặt.
+                    </p>
+                    <div class="feature-action">
+                        <a th:href="@{/booking/tickets}" class="btn btn-warning btn-sm">
+                            Tra cứu vé
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4 d-flex">
+            <div class="card feature-card w-100">
+                <div class="card-body">
+                    <div class="feature-icon icon-purple">👤</div>
+                    <h5 class="card-title">Hồ sơ cá nhân</h5>
+                    <p class="card-text">
+                        Cập nhật thông tin liên hệ để đặt vé và nhận hỗ trợ nhanh hơn.
+                    </p>
+                    <div class="feature-action">
+                        <a th:href="@{/profile}" class="btn btn-secondary btn-sm">
+                            Cập nhật hồ sơ
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="info-section">
+        <h4 class="mb-4">Quy trình đặt vé</h4>
+
+        <div class="row">
+            <div class="col-md-4">
+                <div class="step-box">
+                    <div class="step-number">1</div>
+                    <div>
+                        <div class="step-title">Tra cứu chuyến xe</div>
+                        <p class="step-text">
+                            Chọn điểm đi, điểm đến và ngày đi để xem danh sách chuyến phù hợp.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="step-box">
+                    <div class="step-number">2</div>
+                    <div>
+                        <div class="step-title">Chọn ghế và nhập thông tin</div>
+                        <p class="step-text">
+                            Chọn ghế AVAILABLE, nhập tên hành khách, số điện thoại và email.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="step-box">
+                    <div class="step-number">3</div>
+                    <div>
+                        <div class="step-title">Giữ vé chờ thanh toán</div>
+                        <p class="step-text">
+                            Hệ thống tạo vé PENDING và giữ ghế tạm thời cho đến khi được xác nhận.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <hr>
+
+        <p class="text-muted mb-0">
+            Lưu ý: Ghế đang PENDING hoặc BOOKED sẽ không thể chọn. Nếu vé quá hạn thanh toán, ghế sẽ được mở lại theo xử lý của hệ thống.
+        </p>
+    </div>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
+</body>
+</html>

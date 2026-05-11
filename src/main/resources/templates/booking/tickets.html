@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Tra cứu vé - Bus Ticket Pro</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background-color: #f5f7fb;
+            font-family: Arial, sans-serif;
+            color: #1f2937;
+        }
+
+        .navbar-custom {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 16px 32px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 800;
+            color: #111827;
+            text-decoration: none;
+        }
+
+        .brand:hover {
+            text-decoration: none;
+            color: #111827;
+        }
+
+        .brand span {
+            color: #0d6efd;
+        }
+
+        .user-box {
+            color: #6b7280;
+            font-size: 15px;
+        }
+
+        .main-wrapper {
+            padding: 38px 0 60px;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .page-subtitle {
+            color: #6b7280;
+            margin-bottom: 28px;
+        }
+
+        .lookup-card,
+        .ticket-card,
+        .guide-card {
+            background-color: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+            border: none;
+        }
+
+        .card-body-custom {
+            padding: 28px;
+        }
+
+        .form-group label {
+            font-weight: 700;
+            color: #374151;
+            font-size: 14px;
+        }
+
+        .form-control {
+            height: 46px;
+            border-radius: 11px;
+            border: 1px solid #d1d5db;
+        }
+
+        .form-control:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.15);
+        }
+
+        .btn {
+            border-radius: 10px;
+            font-weight: 600;
+            padding: 9px 18px;
+        }
+
+        .alert {
+            border-radius: 12px;
+        }
+
+        .text-danger {
+            display: block;
+            margin-top: 5px;
+        }
+
+        .lookup-icon {
+            width: 62px;
+            height: 62px;
+            border-radius: 18px;
+            background-color: #e7f1ff;
+            color: #0d6efd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin-bottom: 18px;
+        }
+
+        .guide-card {
+            height: 100%;
+        }
+
+        .guide-title {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .guide-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #0d6efd;
+            color: #ffffff;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .step-text {
+            color: #6b7280;
+            margin: 0;
+        }
+
+        .ticket-card {
+            overflow: hidden;
+            margin-top: 30px;
+        }
+
+        .ticket-header {
+            background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+            color: #ffffff;
+            padding: 26px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ticket-code-label {
+            font-size: 13px;
+            opacity: 0.85;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .ticket-code {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        .status-badge {
+            padding: 9px 16px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 14px;
+            background-color: #ffffff;
+            color: #0d6efd;
+        }
+
+        .ticket-body {
+            padding: 30px;
+        }
+
+        .route-box {
+            background-color: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 24px;
+        }
+
+        .route-text {
+            font-size: 26px;
+            font-weight: 900;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        .route-arrow {
+            color: #0d6efd;
+            margin: 0 10px;
+        }
+
+        .depart-time {
+            color: #6b7280;
+            font-size: 15px;
+        }
+
+        .depart-time strong {
+            color: #111827;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .info-block {
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 16px;
+        }
+
+        .info-label {
+            display: block;
+            font-size: 13px;
+            color: #6b7280;
+            margin-bottom: 7px;
+        }
+
+        .info-value {
+            font-size: 16px;
+            font-weight: 800;
+            color: #111827;
+        }
+
+        .price-value {
+            color: #dc3545;
+            font-size: 20px;
+            font-weight: 900;
+        }
+
+        .bus-code {
+            display: inline-block;
+            background-color: #e7f1ff;
+            color: #0d6efd;
+            font-weight: 800;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-right: 6px;
+        }
+
+        .note-box {
+            background-color: #fff7ed;
+            border: 1px solid #fed7aa;
+            color: #9a3412;
+            border-radius: 14px;
+            padding: 16px;
+            margin-top: 22px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 992px) {
+            .navbar-custom {
+                padding: 14px 18px;
+                flex-direction: column;
+                align-items: flex-start !important;
+            }
+
+            .user-box {
+                margin-top: 12px;
+            }
+
+            .ticket-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .status-badge {
+                margin-top: 16px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .route-text {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar-custom d-flex justify-content-between align-items-center">
+    <a th:href="@{/booking}" class="brand">
+        Bus<span>Ticket</span>Pro
+    </a>
+
+    <div class="user-box">
+        Xin chào,
+        <strong th:text="${session.currentUsername} ?: 'khách hàng'">khách hàng</strong>
+        <a th:href="@{/booking}" class="btn btn-outline-primary btn-sm ml-3">Trang chủ</a>
+        <a th:href="@{/booking/search}" class="btn btn-outline-success btn-sm ml-2">Tìm chuyến</a>
+        <a th:href="@{/profile}" class="btn btn-outline-secondary btn-sm ml-2">Hồ sơ</a>
+        <a th:href="@{/auth/logout}" class="btn btn-outline-danger btn-sm ml-2">Đăng xuất</a>
+    </div>
+</nav>
+
+<div class="container main-wrapper">
+
+    <div class="mb-4">
+        <h2 class="page-title">Tra cứu vé</h2>
+        <p class="page-subtitle">
+            Nhập mã vé và số điện thoại đã dùng khi đặt vé để xem lại thông tin chuyến đi.
+        </p>
+        <a th:href="@{/booking/my-tickets}" class="btn btn-outline-primary btn-lg">
+            Vé đã đặt của tôi
+        </a>
+    </div>
+
+
+    <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+    <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+
+    <div class="row">
+        <div class="col-lg-7 mb-4">
+            <div class="card lookup-card">
+                <div class="card-body card-body-custom">
+                    <div class="lookup-icon">🎫</div>
+
+                    <h4 class="mb-2" style="font-weight: 800;">Nhập thông tin vé</h4>
+                    <p class="text-muted mb-4">
+                        Mã vé được cấp sau khi đặt vé thành công. Số điện thoại phải trùng với số đã nhập khi đặt vé.
+                    </p>
+
+                    <form th:action="@{/booking/tickets/lookup}" method="post" th:object="${lookupDTO}">
+                        <div class="form-group">
+                            <label>Mã vé</label>
+                            <input type="text"
+                                   class="form-control"
+                                   th:field="*{ticketCode}"
+                                   placeholder="Ví dụ: BT20260510001"
+                                   required>
+                            <small class="text-danger" th:errors="*{ticketCode}"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Số điện thoại</label>
+                            <input type="text"
+                                   class="form-control"
+                                   th:field="*{phone}"
+                                   placeholder="Nhập số điện thoại đặt vé"
+                                   required>
+                            <small class="text-danger" th:errors="*{phone}"></small>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            Tra cứu vé
+                        </button>
+
+                        <a th:href="@{/booking}" class="btn btn-secondary ml-2">
+                            Quay lại
+                        </a>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5 mb-4">
+            <div class="card guide-card">
+                <div class="card-body card-body-custom">
+                    <h4 class="guide-title">Cần chuẩn bị gì?</h4>
+
+                    <div class="guide-step">
+                        <div class="step-number">1</div>
+                        <p class="step-text">
+                            Mã vé nhận được sau khi đặt vé thành công.
+                        </p>
+                    </div>
+
+                    <div class="guide-step">
+                        <div class="step-number">2</div>
+                        <p class="step-text">
+                            Số điện thoại đã nhập trong form đặt vé.
+                        </p>
+                    </div>
+
+                    <div class="guide-step">
+                        <div class="step-number">3</div>
+                        <p class="step-text">
+                            Nếu không tìm thấy vé, hãy kiểm tra lại mã vé hoặc số điện thoại.
+                        </p>
+                    </div>
+
+                    <div class="note-box">
+                        Vé mới đặt sẽ ở trạng thái <strong>PENDING</strong>.
+                        Sau khi nhân viên xác nhận thanh toán, vé sẽ chuyển sang <strong>PAID</strong>.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="ticket-card" th:if="${ticketDetail != null}">
+        <div class="ticket-header">
+            <div>
+                <div class="ticket-code-label">Mã vé</div>
+                <h3 class="ticket-code" th:text="${ticketDetail.ticketCode}"></h3>
+            </div>
+
+            <div class="status-badge" th:text="${ticketDetail.ticketStatus}">
+                PENDING
+            </div>
+        </div>
+
+        <div class="ticket-body">
+            <div class="route-box">
+                <div class="route-text">
+                    <span th:text="${ticketDetail.originName}"></span>
+                    <span class="route-arrow">→</span>
+                    <span th:text="${ticketDetail.destinationName}"></span>
+                </div>
+
+                <div class="depart-time">
+                    Giờ khởi hành:
+                    <strong th:text="${#temporals.format(ticketDetail.departureTime, 'dd/MM/yyyy HH:mm')}"></strong>
+                </div>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-block">
+                    <span class="info-label">Hành khách</span>
+                    <div class="info-value" th:text="${ticketDetail.passengerName}"></div>
+                </div>
+
+                <div class="info-block">
+                    <span class="info-label">Số điện thoại</span>
+                    <div class="info-value" th:text="${ticketDetail.phone}"></div>
+                </div>
+
+                <div class="info-block">
+                    <span class="info-label">Email</span>
+                    <div class="info-value" th:text="${ticketDetail.email} ?: 'Không có'"></div>
+                </div>
+
+                <div class="info-block">
+                    <span class="info-label">Xe</span>
+                    <div class="info-value">
+                        <span class="bus-code" th:text="${ticketDetail.licensePlate}"></span>
+                        <span th:text="${ticketDetail.busType}"></span>
+                    </div>
+                </div>
+
+                <div class="info-block">
+                    <span class="info-label">Tài xế</span>
+                    <div class="info-value" th:text="${ticketDetail.driverName}"></div>
+                </div>
+
+                <div class="info-block">
+                    <span class="info-label">Ghế</span>
+                    <div class="info-value">
+                        <span th:text="${ticketDetail.seatNumber}"></span>
+                        <span> - Tầng </span>
+                        <span th:text="${ticketDetail.floor}"></span>
+                    </div>
+                </div>
+
+                <div class="info-block">
+                    <span class="info-label">Tổng tiền</span>
+                    <div class="price-value"
+                         th:text="${#numbers.formatDecimal(ticketDetail.totalPrice, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">
+                    </div>
+                </div>
+
+                <div class="info-block">
+                    <span class="info-label">Ngày đặt</span>
+                    <div class="info-value"
+                         th:text="${#temporals.format(ticketDetail.bookedAt, 'dd/MM/yyyy HH:mm')}">
+                    </div>
+                </div>
+
+                <div class="info-block">
+                    <span class="info-label">Hạn thanh toán</span>
+                    <div class="info-value"
+                         th:text="${#temporals.format(ticketDetail.expiresAt, 'dd/MM/yyyy HH:mm')}">
+                    </div>
+                </div>
+            </div>
+
+            <div class="note-box">
+                Vui lòng lưu lại mã vé và đến đúng giờ khởi hành. Nếu vé đang ở trạng thái
+                <strong>PENDING</strong>, hãy hoàn tất thanh toán hoặc chờ nhân viên xác nhận.
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
+</body>
+</html>

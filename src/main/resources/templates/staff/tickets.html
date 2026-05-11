@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Tất cả vé</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background-color: #f5f7fb;
+            font-family: Arial, sans-serif;
+        }
+
+        .sidebar {
+            width: 260px;
+            min-height: 100vh;
+            background-color: #ffffff;
+            border-right: 1px solid #e5e7eb;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        .brand-box {
+            padding: 24px 22px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background-color: #198754;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 12px;
+        }
+
+        .brand-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .brand-subtitle {
+            font-size: 13px;
+            color: #6c757d;
+            margin: 0;
+        }
+
+        .sidebar-section {
+            padding: 20px 16px 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #adb5bd;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 18px;
+            margin: 4px 12px;
+            border-radius: 8px;
+            color: #5f6b7a;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .sidebar-link:hover {
+            background-color: #ecfdf3;
+            color: #198754;
+            text-decoration: none;
+        }
+
+        .sidebar-link.active {
+            background-color: #e8f7ef;
+            color: #198754;
+            font-weight: 600;
+        }
+
+        .sidebar-icon {
+            width: 24px;
+            margin-right: 10px;
+            text-align: center;
+        }
+
+        .sidebar-user {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 18px 20px;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #198754;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 72px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .top-button {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+            background-color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+            text-decoration: none;
+            margin-left: 8px;
+        }
+
+        .top-button:hover {
+            background-color: #f1f5f9;
+            text-decoration: none;
+        }
+
+        .page-content {
+            padding: 32px;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .page-subtitle {
+            color: #6c757d;
+            margin-bottom: 28px;
+        }
+
+        .table-card {
+            background-color: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+            overflow: hidden;
+        }
+
+        .table-toolbar {
+            padding: 22px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table thead th {
+            background-color: #f8fafc;
+            color: #6b7280;
+            font-size: 13px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 16px;
+        }
+
+        .table tbody td {
+            padding: 16px;
+            vertical-align: middle;
+            border-top: 1px solid #edf2f7;
+        }
+
+        .empty-box {
+            padding: 50px;
+            text-align: center;
+            color: #6c757d;
+        }
+
+        .btn {
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="brand-box">
+        <div class="brand-icon">ST</div>
+        <div>
+            <p class="brand-title">StaffPanel</p>
+            <p class="brand-subtitle">Xử lý nghiệp vụ vé</p>
+        </div>
+    </div>
+
+    <div class="sidebar-section">Tổng quan</div>
+    <a th:href="@{/staff}" class="sidebar-link">
+        <span class="sidebar-icon">▦</span>
+        Dashboard
+    </a>
+
+    <div class="sidebar-section">Nghiệp vụ vé</div>
+    <a th:href="@{/staff/tickets/pending-list}" class="sidebar-link">
+        <span class="sidebar-icon">⏳</span>
+        Vé chờ thanh toán
+    </a>
+
+    <a th:href="@{/staff/tickets/search}" class="sidebar-link">
+        <span class="sidebar-icon">🔎</span>
+        Tra cứu vé
+    </a>
+
+    <a th:href="@{/staff/tickets}" class="sidebar-link active">
+        <span class="sidebar-icon">🎫</span>
+        Tất cả vé
+    </a>
+
+    <div class="sidebar-section">Tài khoản</div>
+    <a th:href="@{/profile}" class="sidebar-link">
+        <span class="sidebar-icon">👤</span>
+        Hồ sơ cá nhân
+    </a>
+
+    <div class="sidebar-user">
+        <div class="d-flex align-items-center">
+            <div class="avatar">ST</div>
+            <div>
+                <div style="font-weight: 600;" th:text="${session.currentUsername} ?: 'staff'">staff</div>
+                <div style="font-size: 13px; color: #6c757d;">Nhân viên</div>
+            </div>
+        </div>
+
+        <a th:href="@{/auth/logout}" title="Đăng xuất" style="color: #6c757d; text-decoration: none;">⎋</a>
+    </div>
+</div>
+
+<div class="main-content">
+    <div class="topbar">
+        <div>
+            <h5 class="mb-1">Tất cả vé</h5>
+            <small class="text-muted">Staff / Nghiệp vụ vé / Tất cả vé</small>
+        </div>
+
+        <div>
+            <a th:href="@{/staff}" class="top-button">⌂</a>
+            <a th:href="@{/profile}" class="top-button">👤</a>
+        </div>
+    </div>
+
+    <div class="page-content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="page-title">Tất cả vé</h2>
+                <p class="page-subtitle">Theo dõi toàn bộ vé theo trạng thái PENDING, PAID, CANCELLED.</p>
+            </div>
+
+            <a th:href="@{/staff}" class="btn btn-secondary">Quay lại Dashboard</a>
+        </div>
+
+        <div class="table-card">
+            <div class="table-toolbar">
+                <div>
+                    <strong>Danh sách vé</strong>
+                    <div class="text-muted small">Dữ liệu thật sẽ kết nối sau khi hoàn thiện luồng đặt vé.</div>
+                </div>
+
+                <div>
+                    <button class="btn btn-outline-secondary" disabled>Lọc trạng thái</button>
+                    <button class="btn btn-outline-secondary" disabled>Xóa lọc</button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>Mã vé</th>
+                        <th>Khách hàng</th>
+                        <th>Số điện thoại</th>
+                        <th>Ghế</th>
+                        <th>Tổng tiền</th>
+                        <th>Trạng thái</th>
+                        <th>Ngày đặt</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr>
+                        <td colspan="7" class="empty-box">
+                            Chưa có dữ liệu vé. Phần này sẽ hiển thị danh sách vé sau khi hoàn thiện đặt vé.
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
+

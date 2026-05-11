@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Tra cứu chuyến xe</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background-color: #f5f7fb;
+            font-family: Arial, sans-serif;
+            color: #1f2937;
+        }
+
+        .navbar-custom {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 16px 32px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 800;
+            color: #111827;
+            text-decoration: none;
+        }
+
+        .brand:hover {
+            text-decoration: none;
+            color: #111827;
+        }
+
+        .brand span {
+            color: #0d6efd;
+        }
+
+        .user-box {
+            color: #6b7280;
+            font-size: 15px;
+        }
+
+        .main-wrapper {
+            padding: 38px 0 60px;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .page-subtitle {
+            color: #6b7280;
+            margin-bottom: 28px;
+        }
+
+        .search-card,
+        .result-card {
+            background-color: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+            border: none;
+        }
+
+        .search-card {
+            margin-bottom: 30px;
+        }
+
+        .card-body-custom {
+            padding: 28px;
+        }
+
+        .form-group label {
+            font-weight: 700;
+            color: #374151;
+            font-size: 14px;
+        }
+
+        .form-control {
+            height: 46px;
+            border-radius: 11px;
+            border: 1px solid #d1d5db;
+        }
+
+        .form-control:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.15);
+        }
+
+        .btn {
+            border-radius: 10px;
+            font-weight: 600;
+            padding: 9px 18px;
+        }
+
+        .result-header {
+            padding: 24px 28px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .result-title {
+            font-size: 21px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .result-subtitle {
+            margin: 4px 0 0;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .empty-state {
+            padding: 50px 20px;
+            text-align: center;
+            color: #6b7280;
+        }
+
+        .empty-icon {
+            width: 68px;
+            height: 68px;
+            border-radius: 18px;
+            background-color: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 18px;
+        }
+
+        .trip-list {
+            padding: 18px;
+        }
+
+        .trip-item {
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            display: grid;
+            grid-template-columns: 1.35fr 1.65fr 0.8fr;
+            gap: 20px;
+            align-items: center;
+            transition: 0.2s;
+        }
+
+        .trip-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .trip-item:hover {
+            border-color: #bfdbfe;
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .trip-route {
+            font-size: 20px;
+            font-weight: 800;
+            color: #111827;
+            margin-bottom: 10px;
+        }
+
+        .route-arrow {
+            color: #0d6efd;
+            font-weight: 800;
+            margin: 0 8px;
+        }
+
+        .trip-time {
+            color: #6b7280;
+            font-size: 15px;
+        }
+
+        .trip-time strong {
+            color: #111827;
+        }
+
+        .trip-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .info-block {
+            background-color: #f8fafc;
+            border-radius: 12px;
+            padding: 12px;
+            min-height: 74px;
+        }
+
+        .info-label {
+            display: block;
+            font-size: 13px;
+            color: #6b7280;
+            margin-bottom: 6px;
+        }
+
+        .bus-code {
+            display: inline-block;
+            background-color: #e7f1ff;
+            color: #0d6efd;
+            font-weight: 800;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .trip-action {
+            text-align: right;
+        }
+
+        .price-text {
+            font-size: 20px;
+            font-weight: 800;
+            color: #dc3545;
+            margin-bottom: 12px;
+            white-space: nowrap;
+        }
+
+        .btn-seat {
+            background-color: #198754;
+            border-color: #198754;
+            color: #ffffff;
+            min-width: 110px;
+        }
+
+        .btn-seat:hover {
+            background-color: #157347;
+            border-color: #157347;
+            color: #ffffff;
+        }
+
+        @media (max-width: 992px) {
+            .navbar-custom {
+                padding: 14px 18px;
+                flex-direction: column;
+                align-items: flex-start !important;
+            }
+
+            .user-box {
+                margin-top: 12px;
+            }
+
+            .trip-item {
+                grid-template-columns: 1fr;
+            }
+
+            .trip-info {
+                grid-template-columns: 1fr;
+            }
+
+            .trip-action {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar-custom d-flex justify-content-between align-items-center">
+    <a th:href="@{/booking}" class="brand">
+        Bus<span>Ticket</span>Pro
+    </a>
+
+    <div class="user-box">
+        Xin chào,
+        <strong th:text="${session.currentUsername} ?: 'khách hàng'">khách hàng</strong>
+        <a th:href="@{/booking}" class="btn btn-outline-primary btn-sm ml-3">Trang chủ</a>
+        <a th:href="@{/booking/my-tickets}" class="btn btn-outline-primary btn-sm ml-2">Vé của tôi</a>
+        <a th:href="@{/profile}" class="btn btn-outline-secondary btn-sm ml-2">Hồ sơ</a>
+        <a th:href="@{/auth/logout}" class="btn btn-outline-danger btn-sm ml-2">Đăng xuất</a>
+    </div>
+</nav>
+
+<div class="container main-wrapper">
+
+    <div class="mb-4 d-flex align-items-center justify-content-between">
+        <div>
+            <h2 class="page-title">Tra cứu chuyến xe</h2>
+            <p class="page-subtitle">
+                Chọn điểm đi, điểm đến và ngày khởi hành để tìm chuyến xe phù hợp.
+            </p>
+        </div>
+        <a th:href="@{/booking/my-tickets}" class="btn btn-outline-primary btn-lg">
+            Vé đã đặt của tôi
+        </a>
+    </div>
+
+    <div class="card search-card">
+        <div class="card-body card-body-custom">
+            <form th:action="@{/booking/trips}" method="get" th:object="${searchDTO}">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group mb-md-0">
+                            <label>Điểm đi</label>
+                            <select class="form-control" th:field="*{originId}" required>
+                                <option value="">-- Chọn điểm đi --</option>
+                                <option th:each="location : ${locations}"
+                                        th:value="${location.id}"
+                                        th:text="${location.name}">
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="form-group mb-md-0">
+                            <label>Điểm đến</label>
+                            <select class="form-control" th:field="*{destinationId}" required>
+                                <option value="">-- Chọn điểm đến --</option>
+                                <option th:each="location : ${locations}"
+                                        th:value="${location.id}"
+                                        th:text="${location.name}">
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="form-group mb-md-0">
+                            <label>Ngày đi</label>
+                            <input type="date" class="form-control" th:field="*{departureDate}" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        Tìm chuyến
+                    </button>
+
+                    <a th:href="@{/booking}" class="btn btn-secondary ml-2">
+                        Quay lại
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card result-card" th:if="${trips != null}">
+        <div class="result-header">
+            <div>
+                <h5 class="result-title">Kết quả tìm kiếm</h5>
+                <p class="result-subtitle">
+                    Danh sách chuyến xe phù hợp với điều kiện bạn đã chọn.
+                </p>
+            </div>
+
+            <span class="badge badge-primary"
+                  th:text="${#lists.size(trips)} + ' chuyến'">
+            </span>
+        </div>
+
+        <div th:if="${#lists.isEmpty(trips)}" class="empty-state">
+            <div class="empty-icon">🚌</div>
+            <h5>Không tìm thấy chuyến xe phù hợp</h5>
+            <p class="mb-0">
+                Hãy thử đổi ngày đi hoặc chọn tuyến đường khác.
+            </p>
+        </div>
+
+        <div class="trip-list" th:if="${!#lists.isEmpty(trips)}">
+            <div class="trip-item" th:each="trip : ${trips}">
+
+                <div class="trip-main">
+                    <div class="trip-route">
+                        <span th:text="${trip.originName}"></span>
+                        <span class="route-arrow">→</span>
+                        <span th:text="${trip.destinationName}"></span>
+                    </div>
+
+                    <div class="trip-time">
+                        <span>Khởi hành:</span>
+                        <strong th:text="${#temporals.format(trip.departureTime, 'dd/MM/yyyy HH:mm')}"></strong>
+                    </div>
+                </div>
+
+                <div class="trip-info">
+                    <div class="info-block">
+                        <span class="info-label">Xe</span>
+                        <span class="bus-code" th:text="${trip.licensePlate}"></span>
+                    </div>
+
+                    <div class="info-block">
+                        <span class="info-label">Loại xe</span>
+                        <strong th:text="${trip.busType}"></strong>
+                    </div>
+
+                    <div class="info-block">
+                        <span class="info-label">Tài xế</span>
+                        <strong th:text="${trip.driverName}"></strong>
+                    </div>
+                </div>
+
+                <div class="trip-action">
+                    <div class="price-text"
+                         th:text="${#numbers.formatDecimal(trip.price, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">
+                    </div>
+
+                    <a th:href="@{/booking/trips/{id}/seats(id=${trip.id})}"
+                       class="btn btn-seat">
+                        Chọn ghế
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Biểu mẫu xe</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background-color: #f5f7fb;
+            font-family: Arial, sans-serif;
+            color: #1f2937;
+        }
+
+        .sidebar {
+            width: 260px;
+            min-height: 100vh;
+            background-color: #ffffff;
+            border-right: 1px solid #e5e7eb;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        .brand-box {
+            padding: 24px 22px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background-color: #0d6efd;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 12px;
+        }
+
+        .brand-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .brand-subtitle {
+            font-size: 13px;
+            color: #6c757d;
+            margin: 0;
+        }
+
+        .sidebar-section {
+            padding: 20px 16px 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #adb5bd;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 18px;
+            margin: 4px 12px;
+            border-radius: 8px;
+            color: #5f6b7a;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .sidebar-link:hover {
+            background-color: #eef5ff;
+            color: #0d6efd;
+            text-decoration: none;
+        }
+
+        .sidebar-link.active {
+            background-color: #e7f1ff;
+            color: #0d6efd;
+            font-weight: 600;
+        }
+
+        .sidebar-icon {
+            width: 24px;
+            margin-right: 10px;
+            text-align: center;
+        }
+
+        .sidebar-user {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 18px 20px;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #0d6efd;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 72px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .page-content {
+            padding: 32px;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .page-subtitle {
+            color: #6c757d;
+            margin-bottom: 0;
+        }
+
+        .top-button {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+            background-color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+            text-decoration: none;
+            margin-left: 8px;
+        }
+
+        .top-button:hover {
+            background-color: #f1f5f9;
+            color: #0d6efd;
+            text-decoration: none;
+        }
+
+        .form-wrapper {
+            display: grid;
+            grid-template-columns: minmax(0, 780px) minmax(260px, 1fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .form-card {
+            background-color: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+            overflow: hidden;
+        }
+
+        .form-card-header {
+            padding: 22px 24px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .form-card-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .form-card-subtitle {
+            color: #6c757d;
+            font-size: 14px;
+            margin: 4px 0 0;
+        }
+
+        .form-card-body {
+            padding: 24px;
+        }
+
+        label {
+            font-weight: 700;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            height: 46px;
+            border-radius: 11px;
+            border: 1px solid #d1d5db;
+        }
+
+        .form-control:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.12);
+        }
+
+        .field-note {
+            font-size: 13px;
+            color: #6c757d;
+            margin-top: 6px;
+        }
+
+        .text-danger {
+            display: block;
+            margin-top: 6px;
+            font-size: 13px;
+        }
+
+        .btn {
+            border-radius: 10px;
+            font-weight: 600;
+            padding: 8px 16px;
+        }
+
+        .alert {
+            border-radius: 12px;
+            border: none;
+        }
+
+        .info-card {
+            background-color: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+            padding: 22px;
+        }
+
+        .info-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background-color: #e7f1ff;
+            color: #0d6efd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 16px;
+        }
+
+        .info-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .info-text {
+            color: #6c757d;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .rule-list {
+            padding-left: 18px;
+            margin: 14px 0 0;
+            color: #6c757d;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 992px) {
+            .sidebar {
+                position: static;
+                width: 100%;
+                min-height: auto;
+            }
+
+            .sidebar-user {
+                position: static;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .topbar {
+                height: auto;
+                padding: 18px;
+            }
+
+            .page-content {
+                padding: 20px;
+            }
+
+            .form-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="brand-box">
+        <div class="brand-icon">BT</div>
+        <div>
+            <p class="brand-title">BusAdmin</p>
+            <p class="brand-subtitle">Quản trị hệ thống</p>
+        </div>
+    </div>
+
+    <div class="sidebar-section">Tổng quan</div>
+    <a href="/admin" th:href="@{/admin}" class="sidebar-link">
+        <span class="sidebar-icon">▦</span>
+        Dashboard
+    </a>
+
+    <div class="sidebar-section">Quản lý</div>
+
+    <a href="/admin/buses" th:href="@{/admin/buses}" class="sidebar-link active">
+        <span class="sidebar-icon">🚌</span>
+        Danh mục xe
+    </a>
+
+    <a href="/admin/routes" th:href="@{/admin/routes}" class="sidebar-link">
+        <span class="sidebar-icon">↔</span>
+        Tuyến đường
+    </a>
+
+    <a href="#" class="sidebar-link" onclick="alert('Chức năng địa điểm sẽ phát triển sau'); return false;">
+        <span class="sidebar-icon">📍</span>
+        Địa điểm
+    </a>
+
+    <a href="#" class="sidebar-link">
+        <span class="sidebar-icon">👥</span>
+        Tài khoản
+    </a>
+
+    <div class="sidebar-section">Hệ thống</div>
+    <a href="#" class="sidebar-link">
+        <span class="sidebar-icon">📊</span>
+        Báo cáo
+    </a>
+
+    <div class="sidebar-user">
+        <div class="d-flex align-items-center">
+            <div class="avatar">AD</div>
+            <div>
+                <div style="font-weight: 600;" th:text="${session.currentUsername} ?: 'Admin'">Admin</div>
+                <div style="font-size: 13px; color: #6c757d;">Quản trị viên</div>
+            </div>
+        </div>
+
+        <a href="/auth/logout" th:href="@{/auth/logout}" title="Đăng xuất"
+           style="color: #6c757d; text-decoration: none;">⎋</a>
+    </div>
+</div>
+
+<div class="main-content">
+
+    <div class="topbar">
+        <div>
+            <h5 class="mb-1"
+                th:text="${busDTO.id == null ? 'Thêm xe mới' : 'Cập nhật thông tin xe'}">
+                Thêm xe mới
+            </h5>
+            <small class="text-muted">Admin / Danh mục xe / Biểu mẫu</small>
+        </div>
+
+        <div>
+            <a href="/admin" th:href="@{/admin}" class="top-button">⌂</a>
+            <a href="/profile" th:href="@{/profile}" class="top-button">👤</a>
+        </div>
+    </div>
+
+    <div class="page-content">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="page-title"
+                    th:text="${busDTO.id == null ? 'Thêm xe mới' : 'Cập nhật thông tin xe'}">
+                    Thêm xe mới
+                </h2>
+                <p class="page-subtitle">
+                    Nhập thông tin xe, loại xe, số ghế và tài xế phụ trách.
+                </p>
+            </div>
+
+            <a href="/admin/buses" th:href="@{/admin/buses}" class="btn btn-secondary">
+                Quay lại danh sách
+            </a>
+        </div>
+
+        <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+
+        <div class="form-wrapper">
+
+            <div class="form-card">
+                <div class="form-card-header">
+                    <h5 class="form-card-title">Thông tin xe</h5>
+                    <p class="form-card-subtitle">
+                        Dữ liệu xe sẽ được dùng khi tạo chuyến xe và sinh danh sách ghế.
+                    </p>
+                </div>
+
+                <div class="form-card-body">
+                    <form th:action="@{/admin/buses/save}" method="post" th:object="${busDTO}">
+
+                        <input type="hidden" th:field="*{id}">
+
+                        <div class="form-group">
+                            <label>Biển số xe</label>
+                            <input type="text"
+                                   class="form-control"
+                                   th:field="*{licensePlate}"
+                                   placeholder="Ví dụ: 29B-12345">
+                            <div class="field-note">
+                                Biển số xe không được trùng với xe đã có trong hệ thống.
+                            </div>
+                            <small class="text-danger" th:errors="*{licensePlate}"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Loại xe</label>
+                            <input type="text"
+                                   class="form-control"
+                                   th:field="*{busType}"
+                                   placeholder="Ví dụ: Ghế ngồi, Giường nằm, Limousine">
+                            <div class="field-note">
+                                Nhập loại xe để người quản trị dễ phân biệt khi tạo chuyến.
+                            </div>
+                            <small class="text-danger" th:errors="*{busType}"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Tổng số ghế</label>
+                            <input type="number"
+                                   class="form-control"
+                                   th:field="*{totalSeats}"
+                                   min="1"
+                                   placeholder="Ví dụ: 34">
+                            <div class="field-note">
+                                Số ghế này sẽ dùng làm cơ sở để sinh ghế cho chuyến xe sau này.
+                            </div>
+                            <small class="text-danger" th:errors="*{totalSeats}"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Nhà xe</label>
+                            <input type="text"
+                                   class="form-control"
+                                   th:field="*{company}"
+                                   placeholder="Ví dụ: Sao Việt, Hải Âu, Hoàng Long">
+                            <div class="field-note">
+                                Tên đơn vị hoặc hãng xe vận hành phương tiện.
+                            </div>
+                            <small class="text-danger" th:errors="*{company}"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Tài xế</label>
+                            <input type="text"
+                                   class="form-control"
+                                   th:field="*{driverName}"
+                                   placeholder="Ví dụ: Nguyễn Văn A">
+                            <div class="field-note">
+                                Tài xế chính được phân công cho xe này.
+                            </div>
+                            <small class="text-danger" th:errors="*{driverName}"></small>
+                        </div>
+
+                        <div class="d-flex align-items-center mt-4">
+                            <button type="submit" class="btn btn-primary">
+                                Lưu thông tin xe
+                            </button>
+
+                            <a href="/admin/buses" th:href="@{/admin/buses}" class="btn btn-light ml-2">
+                                Hủy
+                            </a>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon">🚌</div>
+
+                <h5 class="info-title">Ghi chú nghiệp vụ</h5>
+
+                <p class="info-text">
+                    Xe là danh mục nền tảng để tạo chuyến. Một xe có thể được sử dụng cho nhiều chuyến khác nhau,
+                    nhưng không nên xóa xe nếu xe đã có chuyến sử dụng.
+                </p>
+
+                <ul class="rule-list">
+                    <li>Biển số xe nên nhập đúng định dạng thực tế.</li>
+                    <li>Tổng số ghế phải lớn hơn 0.</li>
+                    <li>Loại xe giúp phân biệt ghế ngồi, giường nằm hoặc limousine.</li>
+                    <li>Giá vé không nằm ở xe, giá vé sẽ nhập khi tạo chuyến.</li>
+                </ul>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
+</body>
+</html>
